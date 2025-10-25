@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>✈️ jQuery Aviation Interactive Lab</title>
+  <link rel="stylesheet" href="riri.css">
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+<body>
+
+<h1>✈ RIRI LOVES AVIATION</h1>
+
+<h2>Part 1 — Getting Started</h2>
+<div id="setupTest" class="panel"></div>
+
+<div class="panel">
+  <h3>Task 1: Selectors & CSS</h3>
+  <p id="paraID">This is a paragraph with an ID.</p>
+  <p class="paraClass">This is a paragraph with a class.</p>
+  <p>Plain paragraph tag.</p>
+</div>
+
+<div class="panel">
+  <h3>Task 2: Visibility Methods</h3>
+  <p id="visibilityText">This paragraph can be hidden or shown.</p>
+  <button id="hideBtn">Hide</button>
+  <button id="showBtn">Show</button>
+  <button id="toggleBtn">Toggle</button>
+</div>
+
+<div class="panel">
+  <h3>Task 3: Fade Methods</h3>
+  <img id="fadeImg" src="riri.png" alt="Airplane Photo">
+  <button id="fadeInBtn">Fade In</button>
+  <button id="fadeOutBtn">Fade Out</button>
+  <button id="fadeToggleBtn">Fade Toggle</button>
+</div>
+
+<div class="panel">
+  <h3>Task 4: Slide Methods</h3>
+  <button id="slideDownBtn">Slide Down</button>
+  <button id="slideUpBtn">Slide Up</button>
+  <button id="slideToggleBtn">Slide Toggle</button>
+  <div id="slidePanel" style="display:none;">
+    <p>Sliding panel — like a hangar door opening!</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Task 5: Add & Remove Elements</h3>
+  <ul id="itemList">
+    <li>Airbus</li>
+    <li>Boeing</li>
+  </ul>
+  <button id="addItem">Add Item</button>
+  <button id="removeItem">Remove Item</button>
+</div>
+
+<div class="panel">
+  <h3>Task 6: Modifying Attributes</h3>
+  <img id="attrImg" src="riri.png" width="220" alt="Boeing 737">
+  <br>
+  <button id="changeImg">Change Image</button>
+  <a id="attrLink" href="https://www.boeing.com" target="_blank">Visit Boeing</a>
+  <button id="changeLink">Change Link</button>
+</div>
+
+<div class="panel">
+  <h3>Task 7: Form Interaction</h3>
+  <form>
+    <input type="text" id="nameInput" placeholder="Your Name">
+    <input type="email" id="emailInput" placeholder="Your Email">
+  </form>
+  <p><b>Name:</b> <span id="displayName"></span></p>
+  <p><b>Email:</b> <span id="displayEmail"></span></p>
+</div>
+
+<div class="panel">
+  <h3>Task 8: Basic Animation — Flying Plane</h3>
+  <div id="plane">✈️</div>
+  <br>
+  <button id="animateBtn">Fly Forward</button>
+</div>
+
+<div class="panel">
+  <h3>Task 9: Sequential Flight Path</h3>
+  <button id="sequenceBtn">Run Flight Sequence</button>
+</div>
+
+<div class="panel">
+  <h3>Task 10: Combined Flight Animation</h3>
+  <button id="combinedBtn">Takeoff & Return</button>
+</div>
+
+
+<div class="panel">
+  <h3>Task 11: Accordion Menu</h3>
+  <div class="accordion">
+    <div class="accordion-header">🛫 Aircraft Models</div>
+    <div class="accordion-content">Explore Boeing, Airbus, Embraer, and more.</div>
+
+    <div class="accordion-header">🌍 Flight Destinations</div>
+    <div class="accordion-content">Top routes across the world — New York, Dubai, Tokyo.</div>
+
+    <div class="accordion-header">⚙ Maintenance</div>
+    <div class="accordion-content">Aircraft maintenance, inspections, and safety systems.</div>
+  </div>
+</div>
+
+<div class="panel ball-container">
+  <h3>Bonus: Bouncing Ball</h3>
+  <div id="ball"></div>
+  <button id="bounceBtn">Start Bouncing</button>
+</div>
+
+<script>
+$(document).ready(function() {
+  $("#setupTest").text("✅ready for takeoff!");
+
+  $("#paraID").text("Updated via ID selector!");
+  $(".paraClass").html("<b>Updated via Class selector!</b>");
+  $("p").css("color", "#a7c8ff");
+
+  $("#hideBtn").click(() => $("#visibilityText").hide(300));
+  $("#showBtn").click(() => $("#visibilityText").show(300));
+  $("#toggleBtn").click(() => $("#visibilityText").toggle(300));
+
+  $("#fadeInBtn").click(() => $("#fadeImg").fadeIn(500));
+  $("#fadeOutBtn").click(() => $("#fadeImg").fadeOut(500));
+  $("#fadeToggleBtn").click(() => $("#fadeImg").fadeToggle(500));
+
+  $("#slideDownBtn").click(() => $("#slidePanel").slideDown());
+  $("#slideUpBtn").click(() => $("#slidePanel").slideUp());
+  $("#slideToggleBtn").click(() => $("#slidePanel").slideToggle());
+
+  $("#addItem").click(() => $("#itemList").append("<li>✈ New Aircraft</li>"));
+  $("#removeItem").click(() => $("#itemList li:last").remove());
+
+  $("#changeImg").click(() => $("#attrImg").attr("src", "riri2.png"));
+  $("#changeLink").click(() => $("#attrLink").attr("href", "https://www.airbus.com").text("Visit Airbus"));
+
+  $("#nameInput").on("input", function() { $("#displayName").text($(this).val()); });
+  $("#emailInput").on("input", function() { $("#displayEmail").text($(this).val()); });
+
+  $("#animateBtn").click(function() {
+    $("#plane").animate({ left: "+=200px", top: "-=50px" }, 1000)
+                .animate({ left: "0", top: "0" }, 1000);
+  });
+
+  $("#sequenceBtn").click(function() {
+    $("#plane")
+      .animate({ left: "+=150" }, 700)
+      .animate({ top: "+=80" }, 700)
+      .animate({ left: "-=150" }, 700)
+      .animate({ top: "0" }, 700);
+  });
+
+  $("#combinedBtn").click(function() {
+    $("#plane").animate({
+      left: "+=200",
+      top: "-=100",
+      opacity: 0.6
+    }, 1000).animate({
+      left: "0",
+      top: "0",
+      opacity: 1
+    }, 1000);
+  });
+
+  $(".accordion-header").click(function() {
+    $(this).next(".accordion-content").slideToggle();
+  });
+
+  $("#bounceBtn").click(function bounce() {
+    $("#ball").animate({ top: "150px", left: "300px" }, 600)
+      .animate({ top: "0", left: "0" }, 600, bounce);
+  });
+});
+</script>
+
+</body>
+</html>
